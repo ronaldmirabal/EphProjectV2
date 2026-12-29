@@ -15,9 +15,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/register', function () {
+    abort(404);
+});
+
+Route::post('/register', function () {
+    abort(404);
+});
+
 Route::get('/', function () {
     $inventory = Inventory::all()->count();
-        return view('home', compact('inventory'));
+    return view('home', compact('inventory'));
 });
 
 Auth::routes();
@@ -63,7 +71,7 @@ Route::post('/event/delete/{id}', [App\Http\Controllers\EventController::class, 
 Route::post('/event/update/{event}', [App\Http\Controllers\EventController::class, 'update'])->middleware('auth');
 
 
-Route::group(['middleware' => ['auth']], function() {
+Route::group(['middleware' => ['auth']], function () {
     //Route::resource('roles', RoleController::class);
     Route::resource('roles', App\Http\Controllers\RoleController::class);
     Route::resource('users', App\Http\Controllers\UserController::class);
