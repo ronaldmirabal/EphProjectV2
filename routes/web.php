@@ -15,20 +15,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/register', function () {
-    abort(404);
-});
 
-Route::post('/register', function () {
-    abort(404);
-});
 
 Route::get('/', function () {
     $inventory = Inventory::all()->count();
     return view('home', compact('inventory'));
 });
 
-Auth::routes();
+
+Auth::routes([
+    'register' => false, // Registration Routes...
+    'reset' => false, // Password Reset Routes...
+    'verify' => false, // Email Verification Routes...
+]);
+
 
 //Route::resource('event', App\Http\Controllers\EventController::class)->middleware('auth');
 
